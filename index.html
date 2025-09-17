@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>Untitled</title>
+  
+
+</head>
+<body>
+<!-- partial:index.partial.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess Game</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    #chessboard {
+      display: grid;
+      grid-template-columns: repeat(8, 60px);
+      grid-template-rows: repeat(8, 60px);
+      border: 2px solid #333;
+    }
+
+    .square {
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 36px;
+      cursor: pointer;
+    }
+
+    .white {
+      background-color: #f0d9b5;
+    }
+
+    .black {
+      background-color: #b58863;
+    }
+
+    .selected {
+      outline: 3px solid yellow;
+    }
+  </style>
+</head>
+<body>
+  <h1>Chess Game</h1>
+  <div id="chessboard"></div>
+
+  <script>
+    const chessboard = document.getElementById('chessboard');
+
+    const pieces = {
+      'r': '♜','n': '♞','b': '♝','q': '♛','k': '♚','p': '♟',
+      'R': '♖','N': '♘','B': '♗','Q': '♕','K': '♔','P': '♙'
+    };
+
+    let board = [
+      ['r','n','b','q','k','b','n','r'],
+      ['p','p','p','p','p','p','p','p'],
+      ['','','','','','','',''],
+      ['','','','','','','',''],
+      ['','','','','','','',''],
+      ['','','','','','','',''],
+      ['P','P','P','P','P','P','P','P'],
+      ['R','N','B','Q','K','B','N','R']
+    ];
+
+    let selectedSquare = null;
+
+    function createBoard() {
+      chessboard.innerHTML = '';
+      for (let row = 0; row < 8; row++) {
+        for (let col = 0; col < 8; col++) {
+          const square = document.createElement('div');
+          square.classList.add('square');
+          square.classList.add((row + col) % 2 === 0 ? 'white' : 'black');
+          square.dataset.row = row;
+          square.dataset.col = col;
+          square.textContent = pieces[board[row][col]] || '';
+          square.addEventListener('click', onSquareClick);
+          chessboard.appendChild(square);
+        }
+      }
+    }
+
+    function onSquareClick(e) {
+      const row = parseInt(e.currentTarget.dataset.row);
+      const col = parseInt(e.currentTarget.dataset.col);
+
+      if (selectedSquare) {
+        board[row][col] = board[selectedSquare.row][selectedSquare.col];
+        board[selectedSquare.row][selectedSquare.col] = '';
+        selectedSquare = null;
+        clearSelection();
+        createBoard();
+      } else if (board[row][col] !== '') {
+        selectedSquare = { row, col };
+        e.currentTarget.classList.add('selected');
+      }
+    }
+
+    function clearSelection() {
+      document.querySelectorAll('.square').forEach(sq => sq.classList.remove('selected'));
+    }
+
+    createBoard();
+  </script>
+</body>
+</html>
+<!-- partial -->
+  
+</body>
+</html>
